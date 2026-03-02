@@ -3,138 +3,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generator kodów QR dla produktów</title>
+    <title>Informacje o produkcie</title>
     <style>
+        /* ========== STYL PODSTAWOWY ========== */
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
         
-        .form-group {
-            margin-bottom: 15px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-        
-        input, textarea {
+        /* ========== GŁÓWNY KONTENER ZE ZDJĘCIEM W TLE ========== */
+        .product-container {
+            max-width: 600px;
             width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-        
-        button {
-            background-color: #4CAF50;
+            /* Tło - zdjęcie produktu */
+            background-image: url('https://www.bruk-bet.pl/wp-content/uploads/2024/06/Forum-kostka-brukowa-kalcyt-jasnoszary-bruk-bet.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 30px;
+            /* Potrzebne do pozycjonowania nakładki */
+            position: relative;
+            /* Domyślny kolor tekstu - biały (widoczny na tle) */
             color: white;
-            padding: 10px 20px;
+            /* Animacja pojawiania się */
+            animation: slideIn 0.5s ease;
+        }
+
+        /* ========== CIEMNA NAKŁADKA ========== */
+        .product-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5); /* Czarna nakładka z 50% przezroczystością */
+            border-radius: 20px;
+            z-index: 0; /* Umieszczamy pod tekstem, ale nad zdjęciem w tle */
+        }
+
+        /* Wszystkie elementy wewnątrz kontenera muszą być nad nakładką */
+        .product-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== ANIMACJA ========== */
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ========== ZDJĘCIE PRODUKTU ========== */
+        .product-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        /* ========== TABELKA Z INFORMACJAMI ========== */
+        .info-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            margin-top: 20px;
+        }
+
+        .info-table td {
+            padding: 15px;
             border: none;
-            border-radius: 4px;
-            cursor: pointer;
             font-size: 16px;
         }
-        
-        button:hover {
-            background-color: #45a049;
+
+        /* Lewa kolumna - etykiety */
+        .info-table td:first-child {
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.7); /* Ciemne, półprzezroczyste tło */
+            color: white;
+            border-radius: 10px 0 0 10px;
+            width: 40%;
+            letter-spacing: 0.5px;
         }
-        
-        #qrcode {
-            margin-top: 20px;
+
+        /* Prawa kolumna - wartości */
+        .info-table td:last-child {
+            background: rgba(255, 255, 255, 0.15); /* Jasne, półprzezroczyste tło */
+            color: white;
+            border-radius: 0 10px 10px 0;
+            font-weight: 500;
+        }
+
+        /* ========== NAGŁÓWEK ========== */
+        h1 {
             text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 28px;
         }
-        
-        .product-preview {
-            margin-top: 20px;
-            border: 1px solid #ddd;
+
+        /* ========== KOMUNIKATY BŁĘDÓW ========== */
+        .error {
+            color: #ff6b6b;
+            text-align: center;
             padding: 20px;
-            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        /* ========== DOSTOSOWANIE DLA MAŁYCH EKRANÓW ========== */
+        @media (max-width: 600px) {
+            .product-container {
+                padding: 20px;
+            }
+            
+            .info-table td {
+                padding: 12px;
+                font-size: 14px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
         }
     </style>
-    <!-- Biblioteka do generowania kodów QR -->
-    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
 </head>
 <body>
-    <h1>Generator kodów QR dla produktów</h1>
-    
-    <div class="form-group">
-        <label>Nazwa produktu:</label>
-        <input type="text" id="name" value="Smartphone XYZ">
-    </div>
-    
-    <div class="form-group">
-        <label>Producent:</label>
-        <input type="text" id="producer" value="Samsung">
-    </div>
-    
-    <div class="form-group">
-        <label>Cena:</label>
-        <input type="text" id="price" value="2499.99 zł">
-    </div>
-    
-    <div class="form-group">
-        <label>Dostępność:</label>
-        <input type="text" id="availability" value="Dostępny">
-    </div>
-    
-    <div class="form-group">
-        <label>Kolor:</label>
-        <input type="text" id="color" value="Czarny">
-    </div>
-    
-    <div class="form-group">
-        <label>URL zdjęcia:</label>
-        <input type="url" id="image" value="https://via.placeholder.com/600x400?text=Telefon">
-    </div>
-    
-    <button onclick="generateQR()">Generuj kod QR</button>
-    
-    <div id="qrcode"></div>
-    
-    <div class="product-preview" id="preview" style="display: none;">
-        <h2>Podgląd strony produktu:</h2>
-        <iframe id="preview-frame" style="width: 100%; height: 600px; border: 1px solid #ddd;"></iframe>
+    <div class="product-container">
+        <h1>Informacje o produkcie</h1>
+        <div id="productContent">
+            <p class="error">Ładowanie danych produktu...</p>
+        </div>
     </div>
 
     <script>
-        function generateQR() {
-            // Pobierz dane z formularza
-            const productData = {
-                name: document.getElementById('name').value,
-                producer: document.getElementById('producer').value,
-                price: document.getElementById('price').value,
-                availability: document.getElementById('availability').value,
-                color: document.getElementById('color').value,
-                image: document.getElementById('image').value
-            };
+        function displayProductFromData(productData) {
+            const productContent = document.getElementById('productContent');
             
-            // Stwórz URL z danymi
-            const baseUrl = window.location.origin + window.location.pathname.replace('generator.html', 'produkt.html');
-            const dataString = encodeURIComponent(JSON.stringify(productData));
-            const productUrl = baseUrl + '?data=' + dataString;
-            
-            // Wyczyść poprzedni kod QR
-            document.getElementById('qrcode').innerHTML = '';
-            
-            // Wygeneruj nowy kod QR
-            QRCode.toCanvas(document.createElement('canvas'), productUrl, {
-                width: 300,
-                margin: 2
-            }, function(error, canvas) {
-                if (error) {
-                    console.error(error);
-                } else {
-                    document.getElementById('qrcode').appendChild(canvas);
-                    
-                    // Pokaż podgląd
-                    document.getElementById('preview').style.display = 'block';
-                    document.getElementById('preview-frame').src = 'produkt.html?data=' + dataString;
-                }
-            });
+            try {
+                // Jeśli dane są stringiem, sparsuj je
+                const product = typeof productData === 'string' ? 
+                    JSON.parse(productData) : productData;
+                
+                productContent.innerHTML = `
+                    <img src="${product.image || 'https://via.placeholder.com/600x400?text=Brak+zdjęcia'}" 
+                         alt="${product.name}" 
+                         class="product-image">
+                    <table class="info-table">
+                        <tr><td>Nazwa produktu:</td><td>${product.name || 'Brak danych'}</td></tr>
+                        <tr><td>Producent:</td><td>${product.producer || 'Brak danych'}</td></tr>
+                        <tr><td>Cena:</td><td>${product.price || 'Brak danych'}</td></tr>
+                        <tr><td>Dostępność:</td><td>${product.availability || 'Brak danych'}</td></tr>
+                        <tr><td>Kolor:</td><td>${product.color || 'Brak danych'}</td></tr>
+                    </table>
+                `;
+            } catch (e) {
+                productContent.innerHTML = '<p class="error">Nieprawidłowe dane produktu</p>';
+            }
+        }
+
+        // Sprawdź czy dane są w URL (parametr 'data')
+        const urlParams = new URLSearchParams(window.location.search);
+        const dataParam = urlParams.get('data');
+        
+        if (dataParam) {
+            // Dekoduj dane z URL
+            try {
+                const decodedData = decodeURIComponent(dataParam);
+                displayProductFromData(decodedData);
+            } catch (e) {
+                document.getElementById('productContent').innerHTML = 
+                    '<p class="error">Nie można odczytać danych</p>';
+            }
+        } else {
+            document.getElementById('productContent').innerHTML = 
+                '<p class="error">Brak danych produktu</p>';
         }
     </script>
 </body>
