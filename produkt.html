@@ -198,10 +198,18 @@
                 document.getElementById('productContent').innerHTML = 
                     '<p class="error">Nie można odczytać danych</p>';
             }
-        } else {
-            document.getElementById('productContent').innerHTML = 
-                '<p class="error">Brak danych produktu</p>';
-        }
+       } else {
+    // DANE TESTOWE - po przetestowaniu usuń lub zakomentuj
+    const testProduct = {
+        name: "Kostka Brukowa Forum",
+        producer: "Bruk-Bet",
+        price: "ok. 120 zł/m²",
+        availability: "Dostępny",
+        color: "Kalcyt Jasnoszary",
+        image: "https://www.bruk-bet.pl/wp-content/uploads/2024/06/Forum-kostka-brukowa-kalcyt-jasnoszary-bruk-bet.jpg"
+    };
+    displayProductFromData(testProduct);
+}
     </script>
 </body>
 </html>
