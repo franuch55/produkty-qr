@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Informacje o produkcie</title>
     <style>
-        /* ========== STYL PODSTAWOWY ========== */
+        /* ========== TŁO CAŁEJ STRONY ========== */
         body {
             font-family: 'Arial', sans-serif;
             margin: 0;
@@ -15,46 +15,26 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* Tło - zdjęcie produktu na CAŁEJ STRONIE */
+            background-image: url('https://www.bruk-bet.pl/wp-content/uploads/2024/06/Forum-kostka-brukowa-kalcyt-jasnoszary-bruk-bet.jpg');
+            background-size: cover;       /* Dopasowuje obraz do rozmiaru okna */
+            background-position: center;  /* Wyśrodkowanie */
+            background-repeat: no-repeat; /* Bez powtarzania */
+            background-attachment: fixed; /* Tło nieruchome podczas scrollowania */
         }
         
-        /* ========== GŁÓWNY KONTENER ZE ZDJĘCIEM W TLE ========== */
+        /* ========== GŁÓWNY KONTENER (BIAŁY, PÓŁPRZEZROCZYSTY) ========== */
         .product-container {
             max-width: 600px;
             width: 100%;
-            /* Tło - zdjęcie produktu */
-            background-image: url('https://www.bruk-bet.pl/wp-content/uploads/2024/06/Forum-kostka-brukowa-kalcyt-jasnoszary-bruk-bet.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background-color: rgba(255, 255, 255, 0.9); /* Białe, półprzezroczyste tło (90%) */
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             padding: 30px;
-            /* Potrzebne do pozycjonowania nakładki */
-            position: relative;
-            /* Domyślny kolor tekstu - biały (widoczny na tle) */
-            color: white;
             /* Animacja pojawiania się */
             animation: slideIn 0.5s ease;
-        }
-
-        /* ========== CIEMNA NAKŁADKA ========== */
-        .product-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5); /* Czarna nakładka z 50% przezroczystością */
-            border-radius: 20px;
-            z-index: 0; /* Umieszczamy pod tekstem, ale nad zdjęciem w tle */
-        }
-
-        /* Wszystkie elementy wewnątrz kontenera muszą być nad nakładką */
-        .product-container > * {
-            position: relative;
-            z-index: 1;
+            /* Domyślny kolor tekstu - ciemny, widoczny na białym tle */
+            color: #333;
         }
 
         /* ========== ANIMACJA ========== */
@@ -76,8 +56,8 @@
             object-fit: contain;
             border-radius: 15px;
             margin-bottom: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            border: 3px solid rgba(255,255,255,0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid white;
         }
 
         /* ========== TABELKA Z INFORMACJAMI ========== */
@@ -97,7 +77,7 @@
         /* Lewa kolumna - etykiety */
         .info-table td:first-child {
             font-weight: 600;
-            background: rgba(0, 0, 0, 0.7); /* Ciemne, półprzezroczyste tło */
+            background: #4a5568;  /* Ciemnoszary, elegancki kolor */
             color: white;
             border-radius: 10px 0 0 10px;
             width: 40%;
@@ -106,8 +86,8 @@
 
         /* Prawa kolumna - wartości */
         .info-table td:last-child {
-            background: rgba(255, 255, 255, 0.15); /* Jasne, półprzezroczyste tło */
-            color: white;
+            background: #f8f9fa;
+            color: #333;
             border-radius: 0 10px 10px 0;
             font-weight: 500;
         }
@@ -115,27 +95,31 @@
         /* ========== NAGŁÓWEK ========== */
         h1 {
             text-align: center;
-            color: white;
+            color: #333;
             margin-bottom: 30px;
             font-weight: 400;
             letter-spacing: 2px;
             text-transform: uppercase;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
             font-size: 28px;
         }
 
         /* ========== KOMUNIKATY BŁĘDÓW ========== */
         .error {
-            color: #ff6b6b;
+            color: #ff4757;
             text-align: center;
             padding: 20px;
-            background: rgba(255, 255, 255, 0.9);
+            background: white;
             border-radius: 10px;
             font-weight: bold;
         }
 
         /* ========== DOSTOSOWANIE DLA MAŁYCH EKRANÓW ========== */
         @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
             .product-container {
                 padding: 20px;
             }
@@ -155,7 +139,7 @@
     <div class="product-container">
         <h1>Informacje o produkcie</h1>
         <div id="productContent">
-            <p class="error">Ładowanie danych produktu...</p>
+            <!-- Tutaj JavaScript wstawi zawartość -->
         </div>
     </div>
 
@@ -198,18 +182,22 @@
                 document.getElementById('productContent').innerHTML = 
                     '<p class="error">Nie można odczytać danych</p>';
             }
-       } else {
-    // DANE TESTOWE - po przetestowaniu usuń lub zakomentuj
-    const testProduct = {
-        name: "Kostka Brukowa Forum",
-        producer: "Bruk-Bet",
-        price: "ok. 120 zł/m²",
-        availability: "Dostępny",
-        color: "Kalcyt Jasnoszary",
-        image: "https://www.bruk-bet.pl/wp-content/uploads/2024/06/Forum-kostka-brukowa-kalcyt-jasnoszary-bruk-bet.jpg"
-    };
-    displayProductFromData(testProduct);
-}
+        } else {
+            // DANE TESTOWE - wyświetlają się automatycznie, żeby pokazać wygląd
+            const testProduct = {
+                name: "Kostka Brukowa Forum",
+                producer: "Bruk-Bet",
+                price: "ok. 120 zł/m²",
+                availability: "Dostępny",
+                color: "Kalcyt Jasnoszary",
+                image: "https://www.bruk-bet.pl/wp-content/uploads/2024/06/Forum-kostka-brukowa-kalcyt-jasnoszary-bruk-bet.jpg"
+            };
+            displayProductFromData(testProduct);
+            
+            // Gdybyś chciał wrócić do komunikatu "Brak danych produktu" (dla wersji produkcyjnej),
+            // wystarczy zakomentować powyższe 7 linii i odkomentować poniższą:
+            // document.getElementById('productContent').innerHTML = '<p class="error">Brak danych produktu</p>';
+        }
     </script>
 </body>
 </html>
